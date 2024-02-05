@@ -1,0 +1,70 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+*.xcodeproj/project.xcworkspace/*
+!*.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+!*.xcodeproj/project.xcworkspace/xcshareddata/
+*.xcodeproj/project.xcworkspace/xcshareddata/*
+!*.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+*.moved-aside
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/*/Package.resolved
+Package.resolved
+
+# CocoaPods (not used, but fence)
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Carthage
+Carthage/Build/
+
+# Bundler
+.bundle/
+vendor/bundle/
+
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# JetBrains
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sourcekit-lsp index
+.index-build/
+
+# Personal
+*.local
+.envrc
+.env.local
+secrets/
+
+# Captured walking fixtures (large binary)
+Verge/Resources/Recordings/*.depth
+Verge/Resources/Recordings/*.mov
+!Verge/Resources/Recordings/.gitkeep
+!Verge/Resources/Recordings/README.md
