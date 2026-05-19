@@ -1,0 +1,29 @@
+# Verge — pre-commit hooks.
+# Cross-platform (works on Windows): swiftformat runs natively, swiftlint
+# runs in the Realm Docker image. Install: pip install pre-commit && pre-commit install.
+
+repos:
+  - repo: https://github.com/nicklockwood/SwiftFormat
+    rev: 0.61.1
+    hooks:
+      - id: swiftformat
+        args: ["--config", ".swiftformat"]
+
+  - repo: local
+    hooks:
+      - id: swiftlint-docker
+        name: SwiftLint (Docker)
+        entry: docker run --rm -v "$PWD:/work" -w /work ghcr.io/realm/swiftlint:0.63.3 swiftlint --quiet
+        language: system
+        types: [swift]
+        pass_filenames: false
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: ["--fix=lf"]

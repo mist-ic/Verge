@@ -1,0 +1,47 @@
+# Verge — swiftformat config
+# Lockwood SwiftFormat 0.61+. swiftformat is the canonical formatter; we do
+# NOT also run apple/swift-format (the two disagree on enough to cause
+# format-war commits). One opinion, one tool.
+
+--swiftversion 6.2
+--indent 4
+--tabwidth unspecified
+--maxwidth 120
+--wrapparameters before-first
+--wraparguments before-first
+--wrapcollections before-first
+--wrapconditions after-first
+--wrapreturntype if-multiline
+--wrapeffects if-multiline
+--funcattributes prev-line
+--typeattributes prev-line
+--storedvarattrs same-line
+--computedvarattrs prev-line
+--commas inline
+--semicolons never
+--header strip
+--ranges no-space
+--operatorfunc spaced
+--decimalgrouping ignore
+--binarygrouping ignore
+--octalgrouping ignore
+--hexgrouping ignore
+--exponentcase lowercase
+--hexliteralcase uppercase
+--patternlet hoist
+--stripunusedargs closure-only
+--self remove
+--selfrequired
+--importgrouping testable-bottom
+--trimwhitespace always
+--ifdef no-indent
+--xcodeindentation enabled
+--lineaftermarks true
+--shortoptionals always
+--marktypes always
+--markextensions always
+
+--disable redundantInternal
+--disable wrapMultilineStatementBraces
+
+--exclude DerivedData,.build,build,.swiftpm,Packages/.build

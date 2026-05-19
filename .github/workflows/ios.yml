@@ -1,0 +1,87 @@
+name: ios
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spm-tests:
+    name: SwiftPM tests (HonestyKit, VergeCore)
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 26.3
+        run: sudo xcode-select -s /Applications/Xcode_26.3.app
+
+      - name: Cache SPM
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            Packages/.build
+          key: spm-${{ runner.os }}-${{ hashFiles('Packages/Package.swift') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Resolve packages
+        working-directory: Packages
+        run: swift package resolve
+
+      - name: Run tests
+        working-directory: Packages
+        run: swift test --parallel
+
+  app-build:
+    name: Verge.app (Debug, iOS Simulator)
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 26.3
+        run: sudo xcode-select -s /Applications/Xcode_26.3.app
+
+      - name: Cache DerivedData
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: dd-${{ runner.os }}-${{ hashFiles('Verge.xcodeproj/project.pbxproj') }}
+          restore-keys: dd-${{ runner.os }}-
+
+      - name: xcodebuild
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Verge.xcodeproj \
+            -scheme Verge \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build | xcbeautify --renderer github-actions
+
+  lint:
+    name: Lint (SwiftFormat + SwiftLint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SwiftLint
+        uses: docker://ghcr.io/realm/swiftlint:0.63.3
+        with:
+          args: --strict
+
+      - name: SwiftFormat check
+        run: |
+          curl -fsSL -o swiftformat https://github.com/nicklockwood/SwiftFormat/releases/download/0.61.1/swiftformat_linux
+          chmod +x swiftformat
+          ./swiftformat --lint --config .swiftformat .
