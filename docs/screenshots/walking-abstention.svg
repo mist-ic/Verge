@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="824" viewBox="0 0 402 824">
+  <defs>
+    <linearGradient id="frameGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a3a3c"/>
+      <stop offset="50%" stop-color="#1c1c1e"/>
+      <stop offset="100%" stop-color="#2a2a2c"/>
+    </linearGradient>
+    <clipPath id="screen2">
+      <rect x="13" y="13" width="376" height="798" rx="52" ry="52"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="402" height="824" rx="64" ry="64" fill="url(#frameGrad2)"/>
+  <rect x="6" y="6" width="390" height="812" rx="58" ry="58" fill="#0a0a0a" stroke="#48484a" stroke-width="0.5"/>
+
+  <g clip-path="url(#screen2)">
+    <rect x="13" y="13" width="376" height="798" fill="#000"/>
+
+    <rect x="151" y="25" width="100" height="32" rx="16" ry="16" fill="#1c1c1e"/>
+
+    <text x="38" y="38" font-family="-apple-system,SF Pro Text,system-ui,sans-serif" font-size="16" font-weight="600" fill="#fff">9:41</text>
+    <g transform="translate(322,28)" fill="#fff">
+      <rect x="0" y="6" width="3" height="10" rx="0.5"/>
+      <rect x="5" y="3" width="3" height="13" rx="0.5"/>
+      <rect x="10" y="0" width="3" height="16" rx="0.5"/>
+      <rect x="20" y="2" width="22" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.2"/>
+      <rect x="22" y="4" width="14" height="8" rx="1" fill="#34c759"/>
+      <rect x="44" y="6" width="2" height="6" rx="0.5"/>
+    </g>
+
+    <!-- Status: walking but yellow because abstaining -->
+    <g transform="translate(37,80)">
+      <rect x="0" y="0" width="160" height="34" rx="17" ry="17" fill="rgba(255,204,0,0.18)"/>
+      <circle cx="17" cy="17" r="5" fill="#ffcc00"/>
+      <text x="32" y="22" font-family="-apple-system,SF Pro Rounded,system-ui,sans-serif" font-size="14" font-weight="600" fill="#fff">Verge isn't sure</text>
+    </g>
+
+    <g transform="translate(330,80)">
+      <circle cx="17" cy="17" r="17" fill="rgba(255,255,255,0.08)"/>
+      <path d="M 17 8 L 17 11 M 17 23 L 17 26 M 26 17 L 23 17 M 11 17 L 8 17 M 23.4 10.6 L 21.4 12.6 M 12.6 21.4 L 10.6 23.4 M 23.4 23.4 L 21.4 21.4 M 12.6 12.6 L 10.6 10.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="17" cy="17" r="4" fill="none" stroke="#fff" stroke-width="2"/>
+    </g>
+
+    <!-- The honesty contrast: two stacked panels -->
+    <g transform="translate(37,170)">
+      <rect x="0" y="0" width="328" height="120" rx="18" ry="18" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <text x="20" y="32" font-family="-apple-system,SF Pro Text,system-ui,sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.45)" letter-spacing="0.5">THE MODEL WANTED TO SAY</text>
+      <text x="20" y="62" font-family="-apple-system,SF Pro Display,system-ui,sans-serif" font-size="20" font-weight="500" fill="rgba(255,255,255,0.45)" text-decoration="line-through">"Clear path ahead."</text>
+      <text x="20" y="92" font-family="-apple-system,SF Pro Text,system-ui,sans-serif" font-size="13" font-weight="400" fill="rgba(255,255,255,0.45)">model confidence 0.82</text>
+    </g>
+
+    <g transform="translate(37,310)">
+      <rect x="0" y="0" width="328" height="120" rx="18" ry="18" fill="rgba(255,204,0,0.08)" stroke="rgba(255,204,0,0.35)" stroke-width="1.5"/>
+      <text x="20" y="32" font-family="-apple-system,SF Pro Text,system-ui,sans-serif" font-size="12" font-weight="700" fill="#ffcc00" letter-spacing="0.5">LiDAR DISAGREED, SO VERGE SAID</text>
+      <text x="20" y="62" font-family="-apple-system,SF Pro Display,system-ui,sans-serif" font-size="20" font-weight="500" fill="#fff">"I'm not sure what's ahead."</text>
+      <text x="20" y="92" font-family="-apple-system,SF Pro Text,system-ui,sans-serif" font-size="13" font-weight="400" fill="rgba(255,255,255,0.7)">obstacle measured 0.82 m, center</text>
+    </g>
+
+    <!-- Big STOP button -->
+    <g transform="translate(81,500)">
+      <circle cx="120" cy="120" r="120" fill="#cc3232"/>
+      <text x="120" y="135" text-anchor="middle" font-family="-apple-system,SF Pro Rounded,system-ui,sans-serif" font-size="56" font-weight="700" fill="#fff">Stop</text>
+    </g>
+
+    <rect x="129" y="785" width="144" height="5" rx="2.5" fill="rgba(255,255,255,0.6)"/>
+  </g>
+</svg>
